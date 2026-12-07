@@ -1,0 +1,1968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sreehari Hareesh — Agentic AI Engineer</title>
+<meta name="description" content="Sreehari Hareesh — Agentic AI Engineer building production multi-agent systems on LangGraph and MCP. 28% more autonomous task completion, 85% less human intervention, 99.95% uptime.">
+<meta property="og:title" content="Sreehari Hareesh — Agentic AI Engineer">
+<meta property="og:description" content="Production multi-agent systems on LangGraph & MCP. Dossier of 3 projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='%23e85a3a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sreehari Hareesh","jobTitle":"Agentic AI Engineer","email":"mailto:sreeharihareesh0219@gmail.com","url":"https://github.com/Sreehari2011","sameAs":["https://www.linkedin.com/in/sreehari-hareesh-217799168","https://www.instagram.com/_lowkeylazy/"],"alumniOf":"Amrita Vishwa Vidyapeetham","knowsAbout":["Agentic AI","LangGraph","Model Context Protocol","RAG","Multi-agent systems","LLM engineering"]}
+</script>
+<style>
+/* ============================================================
+   SREEHARI HAREESH — AGENTIC AI ENGINEER PORTFOLIO
+   Concept: "AGENT DOSSIER" — cinematic dark minimalism
+   Style anchors: andrianjakatony.com + portfolio-25-phi.vercel.app
+   Single self-contained HTML. No build step. Zero dependencies.
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root {
+  --bg: #0a0a0b;
+  --bg-2: #101012;
+  --surface: #121214;
+  --line: #1e1e22;
+  --line-2: #2a2a30;
+  --text: #edebe8;
+  --muted: #8a8a8e;
+  --dim: #5a5a60;
+  --accent: #e85a3a;          /* burnt orange — surgical use only */
+  --accent-dim: rgba(232, 90, 58, 0.14);
+  --live: #64f4c8;            /* terminal green — agent live states only */
+  --live-dim: rgba(100, 244, 200, 0.12);
+  --font-display: 'Space Grotesk', 'Archivo', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --radius: 2px;
+  --pad: clamp(20px, 5vw, 84px);
+  --maxw: 1680px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html.lenis-active { scroll-behavior: auto; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+::selection { background: var(--accent); color: #0a0a0b; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img, svg { max-width: 100%; display: block; }
+canvas { display: block; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Focus visible */
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- FILM GRAIN OVERLAY ---------- */
+.grain {
+  position: fixed; inset: -50%;
+  width: 200%; height: 200%;
+  pointer-events: none;
+  z-index: 2000;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -1%); }
+  75% { transform: translate(-1%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- CUSTOM CURSOR (desktop only) ---------- */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.cursor-dot { width: 5px; height: 5px; background: var(--text); }
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(237, 235, 232, 0.35);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.cursor-ring.hovering {
+  width: 56px; height: 56px;
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* ---------- PRELOADER ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 5000;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 28px;
+  transition: opacity 0.5s ease;
+}
+.preloader.done { opacity: 0; pointer-events: none; }
+.pre-counter {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 120px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pre-label {
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--muted);
+}
+.pre-bar {
+  width: min(320px, 60vw); height: 2px;
+  background: var(--line);
+  position: relative; overflow: hidden;
+}
+.pre-bar-fill {
+  position: absolute; inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.pre-dissolve {
+  position: absolute; inset: 0;
+  background: var(--bg);
+}
+.preloader.done .pre-dissolve {
+  /* pixel dissolve handled via JS blocks */
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--pad);
+  mix-blend-mode: normal;
+  transition: background 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled {
+  background: rgba(10, 10, 11, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+.header-brand {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 15px; letter-spacing: 0.01em;
+}
+.header-brand .tag {
+  font-family: var(--font-mono); font-weight: 400; font-size: 10px;
+  color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase;
+}
+.header-nav { display: flex; gap: clamp(18px, 3vw, 44px); align-items: center; }
+.header-nav a {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted);
+  position: relative; padding: 4px 0;
+  transition: color 0.3s ease;
+}
+.header-nav a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+.header-nav a:hover, .header-nav a.active { color: var(--text); }
+.header-nav a:hover::after, .header-nav a.active::after { transform: scaleX(1); transform-origin: left; }
+.header-cta {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  border: 1px solid var(--line-2);
+  padding: 9px 18px;
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+.header-cta:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- LAYOUT ---------- */
+main { width: 100%; max-width: var(--maxw); margin: 0 auto; }
+section { padding: clamp(90px, 12vh, 160px) var(--pad); position: relative; }
+.section-label {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: clamp(36px, 5vw, 64px);
+}
+.section-label::before {
+  content: ''; width: 36px; height: 1px; background: var(--accent);
+}
+.section-label .num { color: var(--accent); }
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(110px, 16vh, 170px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+  position: relative;
+  overflow: hidden;
+}
+#neural-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.9;
+}
+.hero-content { position: relative; z-index: 2; pointer-events: none; }
+.hero-content a, .hero-content button { pointer-events: auto; }
+.hero-kicker {
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: clamp(20px, 3vh, 36px);
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-kicker .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 12px rgba(100, 244, 200, 0.7);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(52px, 11.5vw, 176px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1.1s var(--ease);
+}
+.hero-title.on .line > span { transform: translateY(0); }
+.hero-title .line:nth-child(2) > span { transition-delay: 0.09s; }
+.hero-title .line:nth-child(3) > span { transition-delay: 0.18s; }
+.hero-title .accent { color: var(--accent); }
+.hero-title .serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.hero-bottom {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-role {
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  line-height: 2;
+}
+.hero-role b { color: var(--text); font-weight: 500; }
+.hero-cta-block { max-width: 340px; }
+.hero-blurb {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.75; margin-bottom: 22px;
+}
+.hero-blurb .hl { color: var(--text); }
+.hero-blurb .hl-o { color: var(--accent); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 13px 22px;
+  border: 1px solid var(--line-2);
+  transition: all 0.35s var(--ease);
+  white-space: nowrap;
+}
+.btn .arrow { transition: transform 0.35s var(--ease); font-size: 13px; }
+.btn:hover .arrow { transform: translate(3px, -3px); }
+.btn-solid { background: var(--accent); border-color: var(--accent); color: #0a0a0b; font-weight: 600; }
+.btn-solid:hover { background: #f06a48; border-color: #f06a48; }
+.btn-ghost:hover { border-color: var(--text); }
+.btn-ghost.live { border-color: rgba(100,244,200,0.4); color: var(--live); }
+.btn-ghost.live:hover { border-color: var(--live); background: var(--live-dim); }
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute; left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--dim);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 2;
+}
+.scroll-hint::after {
+  content: ''; width: 1px; height: 34px;
+  background: linear-gradient(to bottom, var(--dim), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ---------- STATS STRIP ---------- */
+.stats-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-cell {
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 2.5vw, 40px);
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.5vw, 64px);
+  font-weight: 700; line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.stat-value .unit { font-size: 0.45em; color: var(--accent); font-weight: 500; margin-left: 4px; }
+.stat-label {
+  font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--muted); line-height: 1.7;
+}
+
+/* ---------- MISSIONS INDEX ---------- */
+.missions-list { border-top: 1px solid var(--line); }
+.mission-row {
+  display: grid;
+  grid-template-columns: 64px 1.2fr 1fr auto;
+  gap: clamp(14px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(24px, 3.4vw, 44px) 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  cursor: pointer;
+}
+.mission-row::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--accent);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.45s var(--ease);
+}
+.mission-row:hover::before { transform: scaleY(1); }
+.mission-index {
+  font-size: 12px; color: var(--dim);
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.mission-row:hover .mission-index { color: var(--accent); }
+.mission-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 40px);
+  font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.08;
+  transition: color 0.3s ease;
+}
+.mission-name .serif {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 0.92em;
+}
+.mission-row:hover .mission-name { color: var(--accent); }
+.mission-desc {
+  font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 380px;
+}
+.mission-desc .tag {
+  color: var(--dim); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.mission-open {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+.mission-open .arrow { transition: transform 0.35s var(--ease); }
+.mission-row:hover .mission-open { color: var(--text); }
+.mission-row:hover .mission-open .arrow { transform: translate(4px, -4px); }
+.mission-metrics {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+}
+.mission-metrics .chip {
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line-2);
+  padding: 4px 8px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.mission-metrics .chip.hot { color: var(--accent); border-color: rgba(232, 90, 58, 0.4); }
+
+/* ---------- ABOUT ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 100px);
+}
+.about-lead {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 30px;
+}
+.about-lead .serif {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+}
+.about-lead .o { color: var(--accent); }
+.about-body p {
+  font-size: 13px; color: var(--muted); line-height: 1.85;
+  margin-bottom: 18px;
+}
+.about-body .hl { color: var(--text); }
+.timeline { border-left: 1px solid var(--line); padding-left: clamp(20px, 2.5vw, 34px); }
+.timeline-item { position: relative; padding-bottom: 34px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute; left: calc(-1 * clamp(20px, 2.5vw, 34px) - 3.5px); top: 7px;
+  width: 7px; height: 7px; background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+.timeline-date {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 6px;
+}
+.timeline-role {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 600; margin-bottom: 2px;
+}
+.timeline-org { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+.timeline-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.timeline-desc .hl { color: var(--text); }
+.timeline-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
+.timeline-label {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: clamp(24px, 3vw, 36px);
+}
+.timeline-label::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+
+/* ---------- STACK ---------- */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.stack-cell { background: var(--bg); padding: clamp(24px, 3vw, 40px); transition: background 0.35s ease; }
+.stack-cell:hover { background: var(--bg-2); }
+.stack-cell-title {
+  font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.stack-cell-title .idx { color: var(--dim); }
+.stack-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.stack-tags span {
+  font-size: 11px; color: var(--muted);
+  border: 1px solid var(--line-2);
+  padding: 6px 11px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.stack-cell:hover .stack-tags span { border-color: var(--line-2); color: var(--text); }
+.stack-tags span:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+
+/* ---------- PUBLICATIONS ---------- */
+.pub-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 24px; padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.pub-row:first-of-type { border-top: 1px solid var(--line); }
+.pub-title { font-family: var(--font-display); font-size: clamp(16px, 1.8vw, 21px); font-weight: 600; line-height: 1.4; max-width: 640px; }
+.pub-meta { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+.pub-meta .doi { color: var(--accent); }
+.pub-row:hover .pub-title { color: var(--accent); }
+.pub-row a:hover .pub-title { color: var(--accent); }
+
+/* ---------- CONTACT ---------- */
+.contact-section { padding-bottom: 40px; }
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 9vw, 140px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 0.95;
+  text-transform: lowercase;
+  margin-bottom: clamp(30px, 5vw, 56px);
+}
+.contact-title .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.contact-title .accent { color: var(--accent); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: start;
+}
+.contact-info p { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 420px; margin-bottom: 28px; }
+.contact-links { display: flex; flex-direction: column; }
+.contact-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  transition: padding 0.35s var(--ease), color 0.3s ease;
+}
+.contact-link:first-child { border-top: 1px solid var(--line); }
+.contact-link .k { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+.contact-link .v { color: var(--text); }
+.contact-link .arrow { color: var(--dim); transition: transform 0.35s var(--ease), color 0.3s ease; }
+.contact-link:hover { padding-left: 12px; color: var(--accent); }
+.contact-link:hover .v { color: var(--accent); }
+.contact-link:hover .arrow { transform: translate(4px, -4px); color: var(--accent); }
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26px var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--dim);
+  flex-wrap: wrap; gap: 12px;
+  max-width: var(--maxw); margin: 0 auto;
+}
+.site-footer .o { color: var(--accent); }
+.footer-right { display: flex; gap: 22px; }
+.footer-right a { color: var(--dim); transition: color 0.3s; }
+.footer-right a:hover { color: var(--text); }
+
+/* ---------- MISSION OVERLAY ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 4000;
+  background: var(--bg);
+  transform: translateY(100%);
+  transition: transform 0.65s var(--ease);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+}
+.overlay.open { transform: translateY(0); visibility: visible; }
+.overlay::-webkit-scrollbar { width: 6px; }
+.overlay-topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px var(--pad);
+  background: #0a0a0b; /* opaque — no ghosting */
+  border-bottom: 1px solid var(--line);
+}
+.overlay-brand { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+.overlay-meta { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.overlay-close {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  transition: all 0.3s ease;
+}
+.overlay-close:hover { color: var(--accent); border-color: var(--accent); }
+.overlay-body { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad) 90px; }
+.mission-hero { padding: clamp(60px, 9vh, 110px) 0 clamp(36px, 5vh, 60px); }
+.mission-hero-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.mission-hero-tags span {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  border: 1px solid var(--line-2); color: var(--muted);
+  padding: 5px 10px; border-radius: 100px;
+}
+.mission-hero-tags span.hot { color: var(--accent); border-color: rgba(232, 90, 58, 0.45); }
+.mission-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 110px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 0.96;
+  text-transform: lowercase;
+  margin-bottom: 24px;
+}
+.mission-hero-title .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.mission-hero-sub { font-size: 14px; color: var(--muted); max-width: 620px; line-height: 1.8; }
+.mission-hero-sub .hl { color: var(--text); }
+.mission-hero-sub .o { color: var(--accent); }
+
+/* overlay sections */
+.ov-section { padding: clamp(34px, 5vh, 60px) 0; border-top: 1px solid var(--line); }
+.ov-section-title {
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: clamp(24px, 3vh, 40px);
+  display: flex; align-items: center; gap: 14px;
+}
+.ov-section-title::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+
+/* facts grid (brief) */
+.fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fact-cell { background: var(--bg); padding: 22px 24px; }
+.fact-k { font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.fact-v { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.fact-v .o { color: var(--accent); }
+
+/* architecture list */
+.arch-list { display: flex; flex-direction: column; gap: 0; }
+.arch-item {
+  display: grid; grid-template-columns: 120px 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.arch-item:last-child { border-bottom: none; }
+.arch-step { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.arch-text { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.arch-text b { color: var(--text); font-weight: 500; }
+
+/* metrics table */
+.metrics-table { width: 100%; border-collapse: collapse; }
+.metrics-table th {
+  text-align: left; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--dim); font-weight: 400;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.metrics-table td {
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); vertical-align: top; line-height: 1.7;
+}
+.metrics-table td:first-child { color: var(--text); font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+.metrics-table .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.metrics-table tr:hover td { background: rgba(232, 90, 58, 0.03); }
+
+/* trade-offs */
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.trade-cell { background: var(--bg); padding: clamp(20px, 3vw, 32px); }
+.trade-k { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 12px; color: var(--muted); }
+.trade-k.o { color: var(--accent); }
+.trade-v { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.trade-v b { color: var(--text); font-weight: 500; }
+
+/* overlay footer nav */
+.ov-footer {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding-top: 40px; flex-wrap: wrap;
+}
+.ov-nav-btn {
+  display: inline-flex; flex-direction: column; gap: 6px;
+  max-width: 300px; text-align: left;
+}
+.ov-nav-btn .k { font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--dim); }
+.ov-nav-btn .v {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  transition: color 0.3s ease;
+}
+.ov-nav-btn:hover .v { color: var(--accent); }
+.ov-nav-btn.next { text-align: right; align-items: flex-end; margin-left: auto; }
+
+/* ---------- AGENT TERMINAL ---------- */
+.agent-dock {
+  position: fixed; right: 22px; bottom: 22px;
+  z-index: 3500;
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 10px;
+  pointer-events: none; /* the dock itself must never block the page beneath it */
+}
+.agent-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  padding: 12px 18px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+/* hide the floating toggle while hero CTA is on screen (avoids duplicate/collision) */
+body.hero-in-view .agent-toggle {
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+}
+.agent-toggle:hover { border-color: var(--live); }
+.agent-toggle .pulse {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 10px rgba(100, 244, 200, 0.8);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.agent-panel {
+  width: min(420px, calc(100vw - 44px));
+  height: min(520px, calc(100svh - 130px));
+  background: #0e0e10; /* opaque */
+  border: 1px solid var(--line-2);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(16px) scale(0.98);
+  pointer-events: none;
+  transition: all 0.4s var(--ease);
+}
+.agent-panel.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.agent-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 10, 11, 0.6);
+}
+.agent-head .t { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.agent-head .t .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 8px rgba(100,244,200,0.8); }
+.agent-head .x { color: var(--dim); font-size: 14px; padding: 4px 8px; transition: color 0.3s; }
+.agent-head .x:hover { color: var(--text); }
+.agent-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.agent-msg { max-width: 92%; font-size: 12px; line-height: 1.7; }
+.agent-msg.user { align-self: flex-end; color: var(--text); background: var(--surface); border: 1px solid var(--line-2); padding: 10px 14px; }
+.agent-msg.bot { color: var(--muted); }
+.agent-msg.bot .who { color: var(--live); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.agent-msg.bot .who::before { content: '▸ '; }
+.agent-msg.bot b { color: var(--text); font-weight: 500; }
+.agent-msg.bot .o { color: var(--accent); }
+.agent-msg.bot a { color: var(--live); text-decoration: underline; text-underline-offset: 3px; }
+.agent-msg.bot .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.agent-msg.bot .chips button {
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--muted); border: 1px solid var(--line-2);
+  padding: 6px 10px; border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.agent-msg.bot .chips button:hover { color: var(--live); border-color: var(--live); }
+.agent-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.agent-typing span {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--live);
+  animation: typing-b 1.2s infinite;
+}
+.agent-typing span:nth-child(2) { animation-delay: 0.15s; }
+.agent-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing-b { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.agent-input-row {
+  display: flex; border-top: 1px solid var(--line);
+  background: rgba(10, 10, 11, 0.6);
+}
+.agent-input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text);
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 14px 16px;
+}
+.agent-input::placeholder { color: var(--dim); }
+.agent-send {
+  padding: 0 18px; color: var(--live); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background 0.3s;
+}
+.agent-send:hover { background: var(--live-dim); }
+
+/* ---------- REVEAL ANIMATIONS ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; } .reveal.d4 { transition-delay: 0.32s; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .mission-row { grid-template-columns: 44px 1fr auto; }
+  .mission-desc { grid-column: 2 / 4; max-width: 560px; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .arch-item { grid-template-columns: 1fr; gap: 8px; }
+  .timeline-split { grid-template-columns: 1fr; gap: clamp(48px, 6vw, 64px); }
+}
+@media (max-width: 640px) {
+  .header-nav { display: none; }
+  .mission-row { grid-template-columns: 34px 1fr; row-gap: 14px; }
+  .mission-desc { grid-column: 1 / -1; }
+  .mission-open { grid-column: 1 / -1; }
+  .stats-strip { grid-template-columns: 1fr 1fr; }
+  .stat-cell { border-right: none !important; border-bottom: 1px solid var(--line); }
+  .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-bottom: none; }
+  .trade-grid { grid-template-columns: 1fr; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-cta-block { max-width: 100%; }
+  .agent-dock { right: 12px; bottom: 12px; }
+  .agent-panel { width: calc(100vw - 24px); height: min(480px, calc(100svh - 100px)); }
+  .scroll-hint { display: none; }
+  .pub-row { flex-direction: column; gap: 8px; }
+  /* clearance for the floating agent pill so it never traps content */
+  .site-footer { padding-bottom: 84px; }
+  section { padding-bottom: calc(clamp(90px, 12vh, 160px) + 60px); }
+  .stats-strip { margin-bottom: -60px; }
+  .agent-toggle { padding: 10px 14px; font-size: 10px; }
+}
+
+/* Mobile nav overlay */
+.mobile-nav-trigger {
+  display: none;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text); padding: 8px 0;
+}
+@media (max-width: 640px) {
+  .mobile-nav-trigger { display: block; }
+  .header-cta { display: none; }
+}
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 4200;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 0 var(--pad);
+  gap: 6px;
+  opacity: 0; visibility: hidden;
+  transition: all 0.45s var(--ease);
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 9vw, 54px);
+  font-weight: 700; text-transform: lowercase;
+  letter-spacing: -0.02em;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--text);
+}
+.mobile-menu a .n { font-family: var(--font-mono); font-size: 10px; color: var(--dim); letter-spacing: 0.2em; }
+.mobile-menu a:hover { color: var(--accent); }
+.mobile-close {
+  position: absolute; top: 20px; right: var(--pad);
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); padding: 8px 14px; border: 1px solid var(--line-2);
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { animation: none; }
+  .hero-title .line > span { transform: translateY(0); }
+  .reveal { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- GRAIN -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader" role="status" aria-label="Loading">
+  <div class="pre-label">initializing agent runtime</div>
+  <div class="pre-counter" id="pre-counter">00</div>
+  <div class="pre-bar"><div class="pre-bar-fill" id="pre-fill"></div></div>
+  <canvas id="dissolve-canvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <a class="header-brand" href="#top" data-cursor>
+    Sreehari&nbsp;Hareesh <span class="tag">/ agentic ai</span>
+  </a>
+  <nav class="header-nav" aria-label="Primary">
+    <a href="#projects" data-cursor>Projects</a>
+    <a href="#about" data-cursor>About</a>
+    <a href="#stack" data-cursor>Stack</a>
+    <a href="#writing" data-cursor>Writing</a>
+    <a href="#contact" data-cursor>Contact</a>
+  </nav>
+  <a class="header-cta" href="Sreehari_Hareesh_Resume.pdf" target="_blank" rel="noopener" data-cursor>Résumé ↗</a>
+  <button class="mobile-nav-trigger" id="mobile-nav-trigger" aria-label="Open menu" data-cursor>Menu</button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation">
+  <button class="mobile-close" id="mobile-close">Close (esc)</button>
+  <a href="#projects" data-cursor><span>projects</span><span class="n">01</span></a>
+  <a href="#about" data-cursor><span>about</span><span class="n">02</span></a>
+  <a href="#stack" data-cursor><span>stack</span><span class="n">03</span></a>
+  <a href="#writing" data-cursor><span>writing</span><span class="n">04</span></a>
+  <a href="#contact" data-cursor><span>contact</span><span class="n">05</span></a>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-content">
+    <h1 class="hero-title" id="hero-title">
+      <span class="line"><span>sreehari</span></span>
+      <span class="line"><span>builds agents</span></span>
+      <span class="line"><span>that <span class="serif">think</span><span class="accent">.</span></span></span>
+    </h1>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-role reveal d1">
+      <b>agentic ai engineer</b><br>
+      langgraph · mcp · rag<br>
+      mca, ai &amp; data science
+    </div>
+    <div class="hero-cta-block reveal d2">
+      <p class="hero-blurb">
+        I engineer <span class="hl">production multi-agent systems</span> that plan, call tools, remember, and recover —
+        <span class="hl-o">28%</span> more autonomous, <span class="hl-o">85%</span> less human intervention,
+        <span class="hl-o">99.95%</span> uptime.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="#projects" data-cursor>view projects <span class="arrow">↗</span></a>
+        <button class="btn btn-ghost live" id="hero-agent-btn" data-cursor>talk to my agent <span class="arrow">▸</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">scroll</div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats-strip" id="stats" role="region" aria-label="Key metrics">
+  <div class="stat-cell reveal">
+    <div class="stat-value"><span data-count="28" data-suffix="">0</span><span class="unit">%↑</span></div>
+    <div class="stat-label">autonomous task completion<br>production mas, cisai</div>
+  </div>
+  <div class="stat-cell reveal d1">
+    <div class="stat-value"><span data-count="85">0</span><span class="unit">%↓</span></div>
+    <div class="stat-label">human intervention cut<br>agentic workflow adoption</div>
+  </div>
+  <div class="stat-cell reveal d2">
+    <div class="stat-value"><span data-count="99.95" data-decimals="2">0</span><span class="unit">%</span></div>
+    <div class="stat-label">agent uptime sustained<br>dora + opentelemetry</div>
+  </div>
+  <div class="stat-cell reveal d3">
+    <div class="stat-value"><span data-count="51">0</span><span class="unit">tools</span></div>
+    <div class="stat-label">exposed via navigator mcp<br>28 automated tests</div>
+  </div>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" aria-label="Selected projects">
+  <div class="section-label reveal"><span class="num">01</span> / selected projects — case files</div>
+
+  <div class="missions-list">
+
+    <article class="mission-row reveal" data-mission="hypervisor" tabindex="0" role="button" aria-label="Open case study: Hypervisor" data-cursor>
+      <div class="mission-index">P·01</div>
+      <div>
+        <h3 class="mission-name">hypervisor <span class="serif">mesh</span></h3>
+        <div class="mission-metrics">
+          <span class="chip hot">16 agents</span><span class="chip">cvss reporting</span><span class="chip">dag memory</span>
+        </div>
+      </div>
+      <div class="mission-desc">
+        Autonomous multi-agent mesh for cybersecurity orchestration — 16 specialized agents executing engagements from recon to CVSS-scored reporting.
+      </div>
+      <div class="mission-open">open file <span class="arrow">↗</span></div>
+    </article>
+
+    <article class="mission-row reveal" data-mission="navigator" tabindex="0" role="button" aria-label="Open case study: Navigator" data-cursor>
+      <div class="mission-index">P·02</div>
+      <div>
+        <h3 class="mission-name">navigator <span class="serif">agent</span></h3>
+        <div class="mission-metrics">
+          <span class="chip hot">axtree grounding</span><span class="chip">dual-memory</span><span class="chip">websocket cockpit</span>
+        </div>
+      </div>
+      <div class="mission-desc">
+        Visually-grounded web automation engine that perceives UIs through accessibility trees — hallucination-resistant by design.
+      </div>
+      <div class="mission-open">open file <span class="arrow">↗</span></div>
+    </article>
+
+    <article class="mission-row reveal" data-mission="mcp" tabindex="0" role="button" aria-label="Open case study: Navigator MCP" data-cursor>
+      <div class="mission-index">P·03</div>
+      <div>
+        <h3 class="mission-name">navigator <span class="serif">mcp</span></h3>
+        <div class="mission-metrics">
+          <span class="chip hot">−70% tokens</span><span class="chip">64 sessions</span><span class="chip">28 tests</span>
+        </div>
+      </div>
+      <div class="mission-desc">
+        High-performance MCP server exposing 51 browser tools to LLM agents — an unchanged page costs 40 tokens instead of 4,000.
+      </div>
+      <div class="mission-open">open file <span class="arrow">↗</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-label="About">
+  <div class="section-label reveal"><span class="num">02</span> / the operator</div>
+  <div class="about-grid">
+    <div class="about-lead reveal">
+      I don't demo agents — I run them in production, with
+      <span class="o">guardrails</span>, <span class="serif">memory</span>, and metrics that survive
+      <span class="o">audit</span>.
+    </div>
+    <div class="about-body reveal d1">
+      <p>
+        I'm Sreehari Hareesh, an <span class="hl">AI Engineer specializing in agentic systems</span> (MCA, AI &amp; Data
+        Science, Amrita Vishwa Vidyapeetham). At CISAI's Agentic Systems division I design and operate
+        <span class="hl">LLM-powered multi-agent systems on LangGraph</span> that decompose enterprise objectives into
+        autonomous execution plans — with advanced RAG, secure tool-calling into internal databases, and
+        enterprise-grade governance.
+      </p>
+      <p>
+        My bias is toward <span class="hl">resilience engineering</span>: async SQLite checkpointing so sessions resume,
+        episodic-memory compression so reasoning survives long horizons, kill-switches and AWS Bedrock guardrails so
+        autonomy stays governed. Before agents, I trained <span class="hl">multimodal deep learning models</span> at
+        AMMACHI Labs — text, audio, and visual streams in PyTorch — and published WAF-testing research with Elsevier.
+      </p>
+      <p>
+        I also <span class="hl">train, test, fine-tune and benchmark LLMs</span> — evaluation harnesses, LoRA fine-tunes,
+        red-team suites and regression benchmarks that decide which model is allowed anywhere near an agent graph.
+      </p>
+      <p>
+        Off-duty: I'm <span class="hl">@_lowkeylazy</span> on Instagram — the handle is ironic; the commit history isn't.
+      </p>
+    </div>
+  </div>
+  <div style="height: clamp(40px,6vw,80px)"></div>
+  <div class="timeline-split">
+    <div class="timeline-col">
+      <div class="timeline-label">experience</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2025 — present</div>
+          <div class="timeline-role">AI Engineer — Agentic Systems</div>
+          <div class="timeline-org">Centre for Internet Studies and Artificial Intelligence (CISAI)</div>
+          <div class="timeline-desc">Production multi-agent systems on LangGraph; DevSecOps CI/CD with <span class="hl">99.95% uptime</span>; zero security violations under enterprise governance.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2022 — 2023</div>
+          <div class="timeline-role">ML Engineer Intern</div>
+          <div class="timeline-org">AMMACHI Labs (Amrita Multi-Model Applications &amp; Computer Human Interactions)</div>
+          <div class="timeline-desc">Multimodal deep learning in PyTorch — <span class="hl">+30% sentiment-analysis accuracy</span>, −20% training time; data pipelines that cut prep time 25%.</div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-col">
+      <div class="timeline-label">education</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2023 — 2025</div>
+          <div class="timeline-role">MCA, AI &amp; Data Science</div>
+          <div class="timeline-org">Amrita Vishwa Vidyapeetham</div>
+          <div class="timeline-desc">Research published in <span class="hl">Procedia Computer Science (Elsevier)</span>.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2019 — 2022</div>
+          <div class="timeline-role">BCA — Bachelor of Computer Applications</div>
+          <div class="timeline-org">University of Kerala</div>
+          <div class="timeline-desc">The foundation layer — programming, databases and math everything since has been built on.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack" aria-label="Technical stack">
+  <div class="section-label reveal"><span class="num">03</span> / capabilities — loadout</div>
+  <div class="stack-grid">
+    <div class="stack-cell reveal">
+      <div class="stack-cell-title"><span class="idx">A.</span> agentic ai &amp; llms</div>
+      <div class="stack-tags">
+        <span>Advanced RAG</span><span>Tool-Calling</span><span>MCP</span><span>LangGraph</span><span>LangChain</span><span>LlamaIndex</span><span>AutoGen</span><span>CrewAI</span><span>LangSmith</span><span>AWS Bedrock</span><span>Azure OpenAI</span>
+      </div>
+    </div>
+    <div class="stack-cell reveal d1">
+      <div class="stack-cell-title"><span class="idx">B.</span> deep learning &amp; multimodal</div>
+      <div class="stack-tags">
+        <span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Scikit-learn</span><span>Hugging Face</span><span>LoRA Fine-Tuning</span><span>Multimodal</span><span>Pandas</span><span>NumPy</span>
+      </div>
+    </div>
+    <div class="stack-cell reveal d2">
+      <div class="stack-cell-title"><span class="idx">C.</span> systems &amp; backend</div>
+      <div class="stack-tags">
+        <span>Python · asyncio</span><span>FastAPI</span><span>WebSockets</span><span>ChromaDB</span><span>MongoDB</span><span>Neo4j</span><span>SQL</span><span>TypeScript</span><span>React</span><span>Next.js</span>
+      </div>
+    </div>
+    <div class="stack-cell reveal d3">
+      <div class="stack-cell-title"><span class="idx">D.</span> cloud-native &amp; devsecops</div>
+      <div class="stack-tags">
+        <span>Docker</span><span>Kubernetes</span><span>MLflow</span><span>AWS</span><span>GCP</span><span>Azure</span><span>GitHub Actions</span><span>OpenTelemetry</span><span>DORA Metrics</span><span>Canary Releases</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section id="writing" aria-label="Publications">
+  <div class="section-label reveal"><span class="num">04</span> / research dossier</div>
+  <a class="pub-row reveal" href="https://doi.org/10.1016/j.procs.2026.05.055" target="_blank" rel="noopener" data-cursor>
+    <div class="pub-title">A Faster and Scalable Framework for Testing Web Application Firewalls Against XSS Payloads</div>
+    <div class="pub-meta">Procedia Computer Science (Elsevier) · 2026 · <span class="doi">doi.org/10.1016/j.procs.2026.05.055 ↗</span></div>
+  </a>
+  <p class="reveal d1" style="font-size:12px;color:var(--dim);margin-top:18px;max-width:560px;line-height:1.8">
+    Peer-reviewed security research — because agents that hack need to know how the defenses get built. More write-ups on agent evaluation and memory architecture are on the way.
+  </p>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-section" aria-label="Contact">
+  <div class="section-label reveal"><span class="num">05</span> / establish contact</div>
+  <h2 class="contact-title reveal">let's build something<br><span class="serif">autonomous</span><span class="accent">.</span></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal d1">
+      <p>
+        Hiring for an agentic AI role? I'm open to opportunities where agents ship to production — not slide decks.
+        Response time: usually under 24 hours. My agent reads the inbox too.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="mailto:sreeharihareesh0219@gmail.com?subject=Agent%20deployment%20opportunity" data-cursor>send transmission <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="Sreehari_Hareesh_Resume.pdf" target="_blank" rel="noopener" data-cursor>download résumé <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <div class="contact-links reveal d2">
+      <a class="contact-link" href="mailto:sreeharihareesh0219@gmail.com" data-cursor>
+        <span class="k">email</span><span class="v">sreeharihareesh0219@gmail.com</span><span class="arrow">↗</span>
+      </a>
+      <a class="contact-link" href="https://github.com/Sreehari2011" target="_blank" rel="noopener" data-cursor>
+        <span class="k">github</span><span class="v">github.com/Sreehari2011</span><span class="arrow">↗</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/sreehari-hareesh-217799168" target="_blank" rel="noopener" data-cursor>
+        <span class="k">linkedin</span><span class="v">sreehari-hareesh</span><span class="arrow">↗</span>
+      </a>
+      <a class="contact-link" href="https://www.instagram.com/_lowkeylazy/" target="_blank" rel="noopener" data-cursor>
+        <span class="k">instagram</span><span class="v">@_lowkeylazy</span><span class="arrow">↗</span>
+      </a>
+      <a class="contact-link" href="tel:+919074873398" data-cursor>
+        <span class="k">signal</span><span class="v">+91 90748 73398</span><span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div>© 2026 sreehari hareesh <span class="o">/</span> agent dossier v1.0</div>
+  <div class="footer-right">
+    <a href="https://github.com/Sreehari2011" target="_blank" rel="noopener">github</a>
+    <a href="https://www.linkedin.com/in/sreehari-hareesh-217799168" target="_blank" rel="noopener">linkedin</a>
+    <a href="#top">back to top ↑</a>
+  </div>
+</footer>
+
+<!-- ================= MISSION OVERLAY ================= -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Project case study">
+  <div class="overlay-topbar">
+    <a class="overlay-brand" href="#top" id="overlay-home">SH<span style="color:var(--accent)">/</span>dossier</a>
+    <div class="overlay-meta" id="overlay-meta">project file</div>
+    <button class="overlay-close" id="overlay-close" data-cursor>close (back)</button>
+  </div>
+  <div class="overlay-body" id="overlay-body"><!-- injected --></div>
+</div>
+
+<!-- ================= AGENT TERMINAL ================= -->
+<div class="agent-dock">
+  <div class="agent-panel" id="agent-panel" role="dialog" aria-label="Portfolio agent" aria-live="polite">
+    <div class="agent-head">
+      <div class="t"><span class="dot"></span> dossier-agent · local retrieval</div>
+      <button class="x" id="agent-close" aria-label="Close agent">✕</button>
+    </div>
+    <div class="agent-log" id="agent-log"></div>
+    <div class="agent-input-row">
+      <input class="agent-input" id="agent-input" type="text" placeholder="ask about projects, stack, metrics…" aria-label="Ask the agent" autocomplete="off">
+      <button class="agent-send" id="agent-send" data-cursor>send</button>
+    </div>
+  </div>
+  <button class="agent-toggle" id="agent-toggle" data-cursor>
+    <span class="pulse"></span> talk to my agent
+  </button>
+</div>
+
+<script>
+/* ============================================================
+   AGENT DOSSIER — interactions
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* ---------- DATA: MISSIONS ---------- */
+  var MISSIONS = {
+    hypervisor: {
+      id: 'hypervisor',
+      meta: 'P·01 — 16 agents · cybersecurity',
+      title: 'hypervisor <span class="serif">mesh</span>',
+      sub: 'A stateful swarm of <span class="hl">16 specialized security agents</span> on LangGraph that autonomously executes engagements — from reconnaissance to CVSS-scored reporting — with governed, resumable autonomy.',
+      tags: ['LangGraph', 'LangChain', 'Python · asyncio', 'Neo4j', 'Docker', 'SQLite', 'Kali Linux toolchain'],
+      link: 'https://github.com/Sreehari2011/Hypervisor-Cybersecurity-Agentic-AI',
+      facts: [
+        ['agent count', '16 specialized'],
+        ['domains', 'recon · web exploit · sast/dast · mobile · forensics'],
+        ['memory', 'DAG episodic + compression'],
+        ['packaging', 'dockerized · resumable sessions']
+      ],
+      arch: [
+        ['01 · decompose', 'The orchestrator breaks an engagement brief into a graph of tasks across <b>16 specialized agents</b> — network recon, web exploitation, SAST/DAST, mobile analysis, forensics.'],
+        ['02 · remember', 'A <b>DAG-based episodic memory with automatic compression</b> sustains long-horizon reasoning over massive forensic outputs — packet captures, memory dumps, scan results — inside LLM context limits.'],
+        ['03 · govern', '<b>Scope validation and command guardrails</b> constrain every agent action; failures propagate context to the next handoff instead of crashing the run.'],
+        ['04 · report', 'Findings consolidate into <b>CVSS-scored reports</b>, with SQLite checkpointing so any session resumes exactly where it stopped.']
+      ],
+      metrics: [
+        ['Agents orchestrated', '16', 'Specialized security roles on one LangGraph state machine'],
+        ['Memory horizon', 'Long', 'DAG compression keeps reasoning alive over forensic-scale outputs'],
+        ['Autonomy', 'Governed', 'Scope validation + guardrails + failure-context propagation'],
+        ['Ops', 'Dockerized', 'Resumable SQLite sessions; runs anywhere']
+      ],
+      tradeoffs: [
+        ['why neo4j', 'Engagements are graphs — entities, exploits, hosts, findings. A graph DB keeps the memory structure native and queryable.'],
+        ['hard part', 'Context collapse. Forensic tools emit megabytes; the DAG compression layer decides what survives, what summarizes, and what gets evicted.'],
+        ['known limits', 'Mobile analysis coverage depends on device availability; CVSS scoring trusts tool output unless an agent flags a conflict.'],
+        ['next', 'Attacker-vs-defender adversarial self-play for red-team training.']
+      ]
+    },
+    navigator: {
+      id: 'navigator',
+      meta: 'P·02 — web automation · perception',
+      title: 'navigator <span class="serif">agent</span>',
+      sub: 'A visually-grounded web automation engine that perceives complex UIs through <span class="hl">accessibility-tree extraction</span> instead of raw HTML — and breaks its own hallucination loops.',
+      tags: ['LangGraph', 'Python · asyncio', 'Playwright', 'Chrome DevTools Protocol', 'FastAPI', 'WebSockets', 'TypeScript', 'Next.js'],
+      link: 'https://github.com/Sreehari2011/Navigator-Autonomous-AI-Browser-Agent',
+      facts: [
+        ['perception', 'Playwright AXTree'],
+        ['architecture', 'Dual-Memory ReAct'],
+        ['telemetry', 'CDP screencast → Next.js'],
+        ['transport', 'WebSockets · async']
+      ],
+      arch: [
+        ['01 · perceive', 'Instead of parsing raw HTML, the agent extracts the <b>Playwright Accessibility Tree (AXTree)</b> — token-optimized semantic grounding and precise element targeting on complex UIs.'],
+        ['02 · remember', 'A <b>Dual-Memory ReAct architecture</b>: episodic stall detection recognizes when the agent loops or hallucinates and breaks the cycle; ChromaDB-backed semantic memory retrieves <b>successful multi-step interaction patterns across sessions</b>.'],
+        ['03 · act', 'Actions execute over Playwright with asyncio concurrency; every step feeds back into memory for the next session.'],
+        ['04 · observe', 'Engine-level <b>screencast telemetry streams to a Next.js cockpit over WebSockets</b> via the Chrome DevTools Protocol — without ever blocking the Python reasoning loop.']
+      ],
+      metrics: [
+        ['Grounding', 'AXTree', 'Semantic perception vs. raw HTML parsing'],
+        ['Loop control', 'Stall detect', 'Episodic memory breaks hallucination loops'],
+        ['Cross-session memory', 'ChromaDB', 'Successful patterns retrieved from past runs'],
+        ['Cockpit', 'Realtime', 'CDP screencast over WebSockets, non-blocking']
+      ],
+      tradeoffs: [
+        ['why axtree', 'HTML is noise; the accessibility tree is the UI as semantics. Fewer tokens, fewer wrong clicks.'],
+        ['hard part', 'Hallucination loops — an agent that "believes" it clicked. Episodic stall detection watches action history and forces re-grounding.'],
+        ['known limits', 'Canvas-heavy apps expose little AXTree signal; the agent falls back to vision cues there.'],
+        ['next', 'This engine became Navigator MCP — the tool interface extracted into a standalone server.']
+      ]
+    },
+    mcp: {
+      id: 'mcp',
+      meta: 'P·03 — 51 tools · protocol',
+      title: 'navigator <span class="serif">mcp</span>',
+      sub: 'A high-performance <span class="hl">Model Context Protocol server</span> exposing 51 browser tools to LLM agents — an unchanged page costs <span class="hl">about 40 tokens instead of 4,000</span>.',
+      tags: ['FastMCP (MCP)', 'Python', 'Playwright', 'Docker', 'pytest'],
+      link: 'https://github.com/Sreehari2011/Navigator-MCP',
+      facts: [
+        ['tools exposed', '51 browser tools'],
+        ['token savings', '50–70% ↓'],
+        ['round-trips', '≈40% ↓'],
+        ['validation', '28 automated tests']
+      ],
+      arch: [
+        ['01 · expose', 'The server exposes <b>51 browser tools</b> — perception, interaction, JavaScript execution, network interception, vision — over stdio and Streamable HTTP, per the MCP spec.'],
+        ['02 · compress', '<b>Ref-based accessibility snapshots with change-caching and auto-snapshot batching</b>: an unchanged page re-costs ~40 tokens instead of ~4,000.'],
+        ['03 · isolate', '<b>Per-session isolation</b> with coherent fingerprint spoofing, humanized input synthesis, captcha auto-solve, and domain-allowlist lockdown.'],
+        ['04 · scale', 'The architecture scales to <b>64 parallel browser sessions</b>, validated by 28 automated tests and live E2E browser runs.']
+      ],
+      metrics: [
+        ['Token consumption', '−50–70%', 'Ref-based snapshots + change caching'],
+        ['Tool round-trips', '−40%', 'Auto-snapshot batching'],
+        ['Parallel sessions', '64', 'Per-session isolation at scale'],
+        ['Test coverage', '28 tests', 'Plus live E2E browser runs']
+      ],
+      tradeoffs: [
+        ['why mcp', 'Tool-calling needed a standard interface. MCP gives typed tool schemas, clean server boundaries, and least-privilege permissions — one server, any client.'],
+        ['hard part', 'Cache coherence — when does a cached snapshot lie? Change-detection hooks invalidate on mutation, and refs make staleness explicit.'],
+        ['known limits', 'Captcha auto-solve is best-effort; hard challenges escalate to a human. Fingerprint spoofing is for load testing, not evading bans.'],
+        ['next', 'Streamable-HTTP remote sessions so agents rent browsers instead of launching them.']
+      ]
+    }
+  };
+
+  var MISSION_ORDER = ['hypervisor', 'navigator', 'mcp'];
+
+  /* ---------- PRELOADER ---------- */
+  var preloader = document.getElementById('preloader');
+  var preCounter = document.getElementById('pre-counter');
+  var preFill = document.getElementById('pre-fill');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function finishPreload() {
+    if (!preloader || preloader.classList.contains('done')) return;
+    // pixel dissolve via canvas
+    var dc = document.getElementById('dissolve-canvas');
+    if (dc && !prefersReduced) {
+      pixelDissolve(dc, function () {
+        preloader.classList.add('done');
+        document.getElementById('hero-title').classList.add('on');
+        setTimeout(function () { preloader.remove(); }, 600);
+      });
+    } else {
+      preloader.classList.add('done');
+      document.getElementById('hero-title').classList.add('on');
+      setTimeout(function () { preloader.remove(); }, 600);
+    }
+  }
+
+  function pixelDissolve(canvas, done) {
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width = Math.floor(canvas.offsetWidth / 22);
+    var h = canvas.height = Math.floor(canvas.offsetHeight / 22);
+    var cells = [];
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) cells.push({ x: x, y: y, d: Math.random() });
+    cells.sort(function (a, b) { return a.d - b.d; });
+    var i = 0;
+    var total = cells.length;
+    var step = Math.max(1, Math.floor(total / 26));
+    var accent = '#e85a3a';
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      var end = Math.min(i + step, total);
+      for (var j = i; j < end; j++) {
+        var c = cells[j];
+        if (Math.random() < 0.06) ctx.fillStyle = accent;
+        else ctx.fillStyle = '#0a0a0b';
+        ctx.fillRect(c.x, c.y, 1.02, 1.02);
+      }
+      i = end;
+      if (i < total) requestAnimationFrame(frame);
+      else { done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // preload progress (simulate fast runtime boot)
+  (function runPreloader() {
+    if (prefersReduced) { finishPreload(); return; }
+    var p = 0;
+    var t0 = performance.now();
+    var dur = 1050;
+    function tick(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      p = Math.floor(k * 100);
+      preCounter.textContent = pad(p);
+      preFill.style.transform = 'scaleX(' + k + ')';
+      if (k < 1) requestAnimationFrame(tick);
+      else setTimeout(finishPreload, 120);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  var dot = document.querySelector('.cursor-dot');
+  var ring = document.querySelector('.cursor-ring');
+  if (!isTouch && !prefersReduced && dot && ring) {
+    document.body.classList.add('has-cursor');
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + (mx - 2.5) + 'px,' + (my - 2.5) + 'px)';
+    }, { passive: true });
+    (function follow() {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate(' + (rx - 17) + 'px,' + (ry - 17) + 'px)';
+      requestAnimationFrame(follow);
+    })();
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a, button, [data-cursor], .mission-row')) ring.classList.add('hovering');
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest('a, button, [data-cursor], .mission-row')) ring.classList.remove('hovering');
+    });
+  }
+
+  /* ---------- HEADER ---------- */
+  var header = document.getElementById('site-header');
+  var sections = ['projects', 'about', 'stack', 'writing', 'contact'];
+  var navLinks = document.querySelectorAll('.header-nav a');
+
+  function onScrollHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    // active section
+    var current = '';
+    for (var i = 0; i < sections.length; i++) {
+      var el = document.getElementById(sections[i]);
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = sections[i];
+    }
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  /* ---------- MOBILE MENU ---------- */
+  var mMenu = document.getElementById('mobile-menu');
+  var mTrigger = document.getElementById('mobile-nav-trigger');
+  var mClose = document.getElementById('mobile-close');
+  function openMenu() { mMenu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMenu() { mMenu.classList.remove('open'); document.body.style.overflow = ''; }
+  if (mTrigger) mTrigger.addEventListener('click', openMenu);
+  if (mClose) mClose.addEventListener('click', closeMenu);
+  mMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- COUNTERS ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        cio.unobserve(el);
+        var target = parseFloat(el.getAttribute('data-count'));
+        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        var t0 = performance.now(), dur = 1400;
+        (function anim(now) {
+          var k = Math.min(1, (now - t0) / dur);
+          var e = 1 - Math.pow(1 - k, 3);
+          el.textContent = (target * e).toFixed(dec);
+          if (k < 1) requestAnimationFrame(anim);
+          else el.textContent = target.toFixed(dec);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      el.textContent = parseFloat(el.getAttribute('data-count')).toFixed(dec);
+    });
+  }
+
+  /* ---------- NEURAL GRAPH CANVAS ---------- */
+  var canvas = document.getElementById('neural-canvas');
+  if (canvas) {
+    var nctx = canvas.getContext('2d');
+    var nodes = [], edges = [], W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+    var mouse = { x: -9999, y: -9999 };
+    var running = true;
+
+    function initGraph() {
+      W = canvas.offsetWidth; H = canvas.offsetHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      nctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      nodes = []; edges = [];
+      var count = window.innerWidth < 640 ? 34 : (window.innerWidth < 1200 ? 56 : 84);
+      // layered network: 4 columns like a neural net
+      var cols = 4;
+      var marginX = Math.min(W * 0.16, 260);
+      for (var c = 0; c < cols; c++) {
+        var perCol = Math.ceil(count / cols);
+        for (var i = 0; i < perCol; i++) {
+          var x = marginX + (W - marginX * 2) * (c / (cols - 1)) * (0.72 + Math.random() * 0.5);
+          var y = H * (0.08 + 0.84 * (i / (perCol - 1 || 1))) + (Math.random() - 0.5) * H * 0.08;
+          nodes.push({
+            x: x, y: y,
+            bx: x, by: y,
+            r: 1.1 + Math.random() * 1.7,
+            layer: c,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.24 + Math.random() * 0.5,
+            hot: Math.random() < 0.055
+          });
+        }
+      }
+      // connect adjacent layers
+      for (var a = 0; a < nodes.length; a++) {
+        for (var b = 0; b < nodes.length; b++) {
+          if (nodes[b].layer === nodes[a].layer + 1) {
+            var d = Math.hypot(nodes[a].bx - nodes[b].bx, nodes[a].by - nodes[b].by);
+            if (d < H * 0.34 && Math.random() < 0.28) {
+              edges.push({ a: nodes[a], b: nodes[b], pulse: Math.random(), speed: 0.002 + Math.random() * 0.006 });
+            }
+          }
+        }
+      }
+    }
+
+    var t = 0;
+    function drawGraph() {
+      if (!running) return;
+      t += 1;
+      nctx.clearRect(0, 0, W, H);
+
+      // edges
+      for (var i = 0; i < edges.length; i++) {
+        var e = edges[i];
+        e.pulse += e.speed;
+        if (e.pulse > 1.4) e.pulse = -0.4;
+        var alpha = 0.04 + 0.05 * Math.max(0, Math.sin(e.pulse * Math.PI));
+        nctx.strokeStyle = 'rgba(138,138,142,' + alpha.toFixed(3) + ')';
+        nctx.lineWidth = 1;
+        nctx.beginPath();
+        nctx.moveTo(e.a.x, e.a.y);
+        nctx.lineTo(e.b.x, e.b.y);
+        nctx.stroke();
+        // traveling pulse
+        if (e.pulse > 0 && e.pulse < 1) {
+          var px = e.a.x + (e.b.x - e.a.x) * e.pulse;
+          var py = e.a.y + (e.b.y - e.a.y) * e.pulse;
+          nctx.fillStyle = 'rgba(232,90,58,0.55)';
+          nctx.beginPath();
+          nctx.arc(px, py, 1.3, 0, Math.PI * 2);
+          nctx.fill();
+        }
+      }
+
+      // nodes
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        var wobble = prefersReduced ? 0 : Math.sin(t * 0.006 * n.speed * 60 + n.phase) * 6;
+        n.x = n.bx + wobble;
+        n.y = n.by + (prefersReduced ? 0 : Math.cos(t * 0.005 * n.speed * 60 + n.phase) * 5);
+
+        // mouse repulsion
+        var dx = n.x - mouse.x, dy = n.y - mouse.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist < 130) {
+          var f = (130 - dist) / 130;
+          n.x += (dx / (dist || 1)) * f * 26;
+          n.y += (dy / (dist || 1)) * f * 26;
+        }
+
+        var glow = 0.5 + 0.5 * Math.sin(t * 0.02 * n.speed + n.phase);
+        if (n.hot) {
+          nctx.fillStyle = 'rgba(232,90,58,' + (0.5 + 0.4 * glow).toFixed(3) + ')';
+          nctx.beginPath(); nctx.arc(n.x, n.y, n.r + 1.4, 0, Math.PI * 2); nctx.fill();
+          if (glow > 0.86) {
+            nctx.strokeStyle = 'rgba(232,90,58,0.25)';
+            nctx.beginPath(); nctx.arc(n.x, n.y, n.r + 6 + glow * 5, 0, Math.PI * 2); nctx.stroke();
+          }
+        } else {
+          nctx.fillStyle = 'rgba(237,235,232,' + (0.22 + 0.3 * glow).toFixed(3) + ')';
+          nctx.beginPath(); nctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); nctx.fill();
+        }
+      }
+      requestAnimationFrame(drawGraph);
+    }
+
+    if (!prefersReduced) {
+      initGraph();
+      drawGraph();
+      var resizeT;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(initGraph, 200);
+      });
+      window.addEventListener('mousemove', function (e) {
+        var rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      }, { passive: true });
+      // pause when hero off-screen
+      document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) drawGraph(); });
+      var heroEl = document.getElementById('hero');
+      var hio = new IntersectionObserver(function (en) {
+        running = en[0].isIntersecting;
+        document.body.classList.toggle('hero-in-view', en[0].isIntersecting);
+        if (running) drawGraph(); 
+      }, { threshold: 0.02 });
+      hio.observe(heroEl);
+    } else {
+      initGraph();
+      // static render
+      for (var j2 = 0; j2 < nodes.length; j2++) {
+        var n2 = nodes[j2];
+        nctx.fillStyle = n2.hot ? 'rgba(232,90,58,0.8)' : 'rgba(237,235,232,0.35)';
+        nctx.beginPath(); nctx.arc(n2.bx, n2.by, n2.r, 0, Math.PI * 2); nctx.fill();
+      }
+      nctx.strokeStyle = 'rgba(138,138,142,0.08)';
+      for (var k2 = 0; k2 < edges.length; k2++) {
+        nctx.beginPath(); nctx.moveTo(edges[k2].a.bx, edges[k2].a.by); nctx.lineTo(edges[k2].b.bx, edges[k2].b.by); nctx.stroke();
+      }
+    }
+  }
+
+  /* ---------- PROJECT OVERLAY (history-integrated: browser Back closes it) ---------- */
+  var overlay = document.getElementById('overlay');
+  var overlayBody = document.getElementById('overlay-body');
+  var overlayMeta = document.getElementById('overlay-meta');
+  var lastFocus = null;
+
+  function renderProject(key) {
+    var m = MISSIONS[key];
+    if (!m) return;
+    var idx = MISSION_ORDER.indexOf(key);
+    var nextKey = MISSION_ORDER[(idx + 1) % MISSION_ORDER.length];
+    var prevKey = MISSION_ORDER[(idx - 1 + MISSION_ORDER.length) % MISSION_ORDER.length];
+    var html = '' +
+      '<div class="mission-hero">' +
+        '<div class="mission-hero-tags">' +
+          m.tags.map(function (tg) { return '<span>' + tg + '</span>'; }).join('') +
+        '</div>' +
+        '<h2 class="mission-hero-title">' + m.title + '</h2>' +
+        '<p class="mission-hero-sub">' + m.sub + '</p>' +
+        '<div style="margin-top:28px" class="btn-row">' +
+          '<a class="btn btn-solid" href="' + m.link + '" target="_blank" rel="noopener" data-cursor>view source on github <span class="arrow">↗</span></a>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ov-section"><div class="ov-section-title">the brief</div>' +
+        '<div class="fact-grid">' +
+          m.facts.map(function (f) { return '<div class="fact-cell"><div class="fact-k">' + f[0] + '</div><div class="fact-v">' + f[1] + '</div></div>'; }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ov-section"><div class="ov-section-title">architecture</div>' +
+        '<div class="arch-list">' +
+          m.arch.map(function (a) { return '<div class="arch-item"><div class="arch-step">' + a[0] + '</div><div class="arch-text">' + a[1] + '</div></div>'; }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ov-section"><div class="ov-section-title">measured outcomes</div>' +
+        '<table class="metrics-table"><thead><tr><th>metric</th><th>result</th><th>how</th></tr></thead><tbody>' +
+          m.metrics.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
+        '</tbody></table>' +
+      '</div>' +
+
+      '<div class="ov-section"><div class="ov-section-title">trade-offs &amp; honest limits</div>' +
+        '<div class="trade-grid">' +
+          m.tradeoffs.map(function (t2, i) { return '<div class="trade-cell"><div class="trade-k' + (i === 0 ? ' o' : '') + '">' + t2[0] + '</div><div class="trade-v">' + t2[1] + '</div></div>'; }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ov-footer">' +
+        '<button class="ov-nav-btn" data-goto="' + prevKey + '" data-cursor><span class="k">← prev project</span><span class="v">' + MISSIONS[prevKey].title + '</span></button>' +
+        '<button class="ov-nav-btn next" data-goto="' + nextKey + '" data-cursor><span class="k">next project →</span><span class="v">' + MISSIONS[nextKey].title + '</span></button>' +
+      '</div>';
+    overlayBody.innerHTML = html;
+    overlayBody.scrollTop = 0;
+    overlay.scrollTop = 0;
+    overlayMeta.textContent = m.meta;
+    overlayBody.querySelectorAll('[data-goto]').forEach(function (b) {
+      b.addEventListener('click', function () { openProject(b.getAttribute('data-goto')); });
+    });
+  }
+
+  function isProjectEntry(st) {
+    return !!(st && st.dossierProject && MISSIONS[st.dossierProject]);
+  }
+
+  function openOverlayUI(key) {
+    renderProject(key);
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('overlay-close').focus({ preventScroll: true });
+  }
+
+  function closeOverlayUI() {
+    if (!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  function openProject(key) {
+    if (!MISSIONS[key]) return;
+    if (overlay.classList.contains('open')) {
+      // switching projects inside the overlay: replace, never stack history entries
+      history.replaceState({ dossierProject: key }, '', '#project-' + key);
+      renderProject(key);
+    } else if (isProjectEntry(history.state) && history.state.dossierProject === key) {
+      // already sitting on this project's entry (deep link that was reloaded) — reuse it
+      openOverlayUI(key);
+    } else {
+      // make sure the entry behind us is a clean base URL (deep-link case)
+      if (!isProjectEntry(history.state) && location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      history.pushState({ dossierProject: key }, '', '#project-' + key);
+      openOverlayUI(key);
+    }
+  }
+
+  function closeProject() {
+    if (!overlay.classList.contains('open')) return;
+    if (isProjectEntry(history.state)) {
+      history.back(); // popstate performs the actual close
+    } else {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      closeOverlayUI();
+    }
+  }
+
+  // browser back / forward keep the overlay in sync with history
+  window.addEventListener('popstate', function () {
+    var key = isProjectEntry(history.state) ? history.state.dossierProject : null;
+    if (key) {
+      if (overlay.classList.contains('open')) renderProject(key);
+      else openOverlayUI(key);
+    } else if (overlay.classList.contains('open')) {
+      closeOverlayUI();
+    }
+  });
+
+  document.querySelectorAll('.mission-row').forEach(function (row) {
+    row.addEventListener('click', function () { openProject(row.getAttribute('data-mission')); });
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(row.getAttribute('data-mission')); }
+    });
+  });
+  document.getElementById('overlay-close').addEventListener('click', closeProject);
+  document.getElementById('overlay-home').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeProject();
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (mMenu.classList.contains('open')) closeMenu();
+      if (agentPanel && agentPanel.classList.contains('open')) toggleAgent(false);
+    }
+  });
+
+  // deep link #project-<id> (legacy #mission-<id> still resolves)
+  (function initialProjectLink() {
+    var m = (location.hash || '').match(/^#(?:project|mission)-([a-z]+)$/);
+    if (m && MISSIONS[m[1]]) openProject(m[1]);
+  })();
+  // same-document hash edits (URL bar) also open the project;
+  // pushState/popstate flows never fire hashchange, so this cannot double-trigger
+  window.addEventListener('hashchange', function () {
+    var m = (location.hash || '').match(/^#(?:project|mission)-([a-z]+)$/);
+    if (m && MISSIONS[m[1]] && !overlay.classList.contains('open')) openProject(m[1]);
+  });
+
+  /* ---------- AGENT TERMINAL ---------- */
+  var agentToggle = document.getElementById('agent-toggle');
+  var agentPanel = document.getElementById('agent-panel');
+  var agentClose = document.getElementById('agent-close');
+  var agentLog = document.getElementById('agent-log');
+  var agentInput = document.getElementById('agent-input');
+  var agentSend = document.getElementById('agent-send');
+  var agentOpened = false;
+
+  var KB = [
+    {
+      keys: ['hi', 'hello', 'hey', 'yo', 'namaste', 'hai'],
+      a: 'Hello, human. I\'m <b>dossier-agent</b> — Sreehari\'s portfolio retrieval unit. Ask me about his <b>projects</b>, <b>stack</b>, <b>metrics</b>, <b>research</b>, or how to <b>contact</b> him.'
+    },
+    {
+      keys: ['hypervisor', 'cybersecurity', 'security', 'pentest', 'red team', '16 agent'],
+      a: '<b>Project P·01 — Hypervisor Mesh.</b> 16 specialized security agents on LangGraph: recon → exploitation → SAST/DAST → mobile → forensics, with DAG-based episodic memory compression and CVSS-scored reporting. <a href="#project-hypervisor" class="agent-link" data-mission="hypervisor">open the case file ↗</a>'
+    },
+    {
+      keys: ['navigator', 'browser agent', 'automation', 'playwright', 'axtree', 'web automation', 'navigator agent'],
+      a: '<b>Project P·02 — Navigator Agent.</b> A visually-grounded web automation engine. It perceives UIs via Playwright AXTree (not raw HTML), uses Dual-Memory ReAct to break hallucination loops, and streams screencast telemetry to a Next.js cockpit over WebSockets. <a href="#project-navigator" class="agent-link" data-mission="navigator">open the case file ↗</a>'
+    },
+    {
+      keys: ['mcp', 'model context protocol', '51', 'tools', 'protocol', 'server', 'token', 'navigator mcp'],
+      a: '<b>Project P·03 — Navigator MCP.</b> A Model Context Protocol server exposing <b>51 browser tools</b> over stdio & Streamable HTTP. Ref-based snapshots cut token consumption <b>50–70%</b> (unchanged page ≈ 40 tokens vs 4,000) and round-trips ~40%. Scales to 64 parallel sessions. <a href="#project-mcp" class="agent-link" data-mission="mcp">open the case file ↗</a>'
+    },
+    {
+      keys: ['cisai', 'production', 'enterprise', 'work', 'job', 'experience', 'uptime', 'company'],
+      a: '<b>CISAI — AI Engineer, Agentic Systems.</b> Sreehari\'s current role, not a side project: an enterprise multi-agent system on LangGraph in production — <b>+28%</b> autonomous completion, <b>−85%</b> human intervention, <b>99.95%</b> uptime, zero security violations. Full history is in the experience timeline of the operator section.'
+    },
+    {
+      keys: ['metric', 'numbers', 'results', 'impact', 'stats', 'performance', 'kpi'],
+      a: 'Verified metrics from production and benchmarks: <span class="o">+28%</span> autonomous task completion · <span class="o">−85%</span> human intervention · <span class="o">99.95%</span> uptime · <span class="o">−50–70%</span> LLM token consumption · <span class="o">51</span> MCP tools · <span class="o">16</span>-agent orchestration · <span class="o">+30%</span> multimodal sentiment accuracy · <span class="o">−35%</span> MTTR.'
+    },
+    {
+      keys: ['stack', 'skills', 'tech', 'tools', 'langgraph', 'langchain', 'python', 'pytorch', 'docker', 'kubernetes', 'aws', 'react', 'next'],
+      a: 'Loadout: <b>Agentic</b> — LangGraph, LangChain, MCP, LlamaIndex, AutoGen, CrewAI, LangSmith, AWS Bedrock, Azure OpenAI. <b>DL</b> — PyTorch, TensorFlow, Hugging Face, LoRA. <b>Systems</b> — Python/asyncio, FastAPI, WebSockets, ChromaDB, Neo4j, TypeScript, React, Next.js. <b>Ops</b> — Docker, K8s, MLflow, GitHub Actions, OpenTelemetry, DORA.'
+    },
+    {
+      keys: ['education', 'degree', 'study', 'college', 'mca', 'university', 'amrita'],
+      a: '<b>Education:</b> MCA in AI &amp; Data Science, Amrita Vishwa Vidyapeetham (2023–2025). BCA, University of Kerala (2019–2022). Plus an ML Engineer internship at AMMACHI Labs (2022–23) building multimodal models in PyTorch.'
+    },
+    {
+      keys: ['research', 'paper', 'publication', 'waf', 'xss', 'elsevier', 'write', 'writing', 'blog'],
+      a: '<b>Published:</b> "A Faster and Scalable Framework for Testing Web Application Firewalls Against XSS Payloads" — Procedia Computer Science (Elsevier), 2026. <a href="https://doi.org/10.1016/j.procs.2026.05.055" target="_blank" rel="noopener">read it ↗</a>'
+    },
+    {
+      keys: ['contact', 'email', 'hire', 'reach', 'linkedin', 'github', 'instagram', 'phone', 'call', 'resume', 'cv', 'résumé'],
+      a: 'Channels open: <a href="mailto:sreeharihareesh0219@gmail.com">email</a> · <a href="https://github.com/Sreehari2011" target="_blank" rel="noopener">github</a> · <a href="https://www.linkedin.com/in/sreehari-hareesh-217799168" target="_blank" rel="noopener">linkedin</a> · <a href="https://www.instagram.com/_lowkeylazy/" target="_blank" rel="noopener">instagram @_lowkeylazy</a> · <a href="Sreehari_Hareesh_Resume.pdf" target="_blank">résumé pdf ↗</a>. Response time &lt; 24h.'
+    },
+    {
+      keys: ['who', 'sreehari', 'about', 'yourself', 'he', 'profile', 'lazy'],
+      a: '<b>Sreehari Hareesh</b> — Agentic AI Engineer from Kerala, India. Builds agents that ship to production, not slide decks. Currently engineering multi-agent systems at CISAI. The Instagram handle says @_lowkeylazy; the commit history disagrees.'
+    },
+    {
+      keys: ['location', 'where', 'based', 'relocate', 'remote', 'india', 'kerala'],
+      a: 'Based in <b>Kerala, India</b> (+91 90748 73398). Open to remote agentic-AI roles and relocation for the right role.'
+    }
+  ];
+
+  var SUGGESTIONS = ['What did he build with LangGraph?', 'Show me the metrics', 'What is Navigator MCP?', 'How do I contact him?'];
+
+  function agentRespond(query) {
+    var q = query.toLowerCase();
+    var best = null, bestScore = 0;
+    for (var i = 0; i < KB.length; i++) {
+      var score = 0;
+      for (var j = 0; j < KB[i].keys.length; j++) {
+        if (q.indexOf(KB[i].keys[j]) !== -1) score += KB[i].keys[j].length;
+      }
+      if (score > bestScore) { bestScore = score; best = KB[i]; }
+    }
+    if (best) return best.a;
+    return 'I\'m a local retrieval agent — I know Sreehari\'s <b>projects</b> (hypervisor, navigator, mcp), <b>stack</b>, <b>metrics</b>, <b>research</b>, and <b>contact channels</b>. Try one of those.';
+  }
+
+  function addMsg(html, who) {
+    var div = document.createElement('div');
+    div.className = 'agent-msg ' + who;
+    if (who === 'bot') {
+      div.innerHTML = '<span class="who">dossier-agent</span><span class="body">' + html + '</span>';
+    } else {
+      div.textContent = html;
+    }
+    agentLog.appendChild(div);
+    agentLog.scrollTop = agentLog.scrollHeight;
+    return div;
+  }
+
+  function typeOut(el, html, done) {
+    // simple: reveal instantly for reduced motion, else fade chunks
+    if (prefersReduced) { el.querySelector('.body').innerHTML = html; done && done(); return; }
+    var body = el.querySelector('.body');
+    body.style.opacity = '0';
+    setTimeout(function () {
+      body.style.transition = 'opacity 0.4s ease';
+      body.style.opacity = '1';
+      body.innerHTML = html;
+      agentLog.scrollTop = agentLog.scrollHeight;
+      done && done();
+    }, 420);
+  }
+
+  function agentAsk(q) {
+    if (!q.trim()) return;
+    addMsg(q, 'user');
+    var typing = document.createElement('div');
+    typing.className = 'agent-msg bot';
+    typing.innerHTML = '<span class="who">dossier-agent</span><span class="agent-typing"><span></span><span></span><span></span></span>';
+    agentLog.appendChild(typing);
+    agentLog.scrollTop = agentLog.scrollHeight;
+    setTimeout(function () {
+      typing.remove();
+      var answer = agentRespond(q);
+      var msgEl = addMsg('', 'bot');
+      typeOut(msgEl, answer);
+      bindAgentLinks(msgEl);
+    }, 700 + Math.random() * 500);
+  }
+
+  function bindAgentLinks(scope) {
+    (scope || agentLog).querySelectorAll('.agent-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        openProject(a.getAttribute('data-mission'));
+      });
+    });
+  }
+
+  function agentGreeting() {
+    agentLog.innerHTML = '';
+    var g = addMsg('', 'bot');
+    typeOut(g, 'Dossier-agent online. I retrieve facts about <b>Sreehari Hareesh</b> — agentic AI engineer. What do you want to know?', function () {
+      var chips = document.createElement('div');
+      chips.className = 'agent-msg bot';
+      chips.innerHTML = '<span class="who">suggested</span><span class="chips">' +
+        SUGGESTIONS.map(function (s) { return '<button data-q="' + s.replace(/"/g, '&quot;') + '">' + s + '</button>'; }).join('') + '</span>';
+      agentLog.appendChild(chips);
+      agentLog.scrollTop = agentLog.scrollHeight;
+      chips.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { agentAsk(b.getAttribute('data-q')); });
+      });
+    });
+  }
+
+  function toggleAgent(force) {
+    var open = typeof force === 'boolean' ? force : !agentPanel.classList.contains('open');
+    agentPanel.classList.toggle('open', open);
+    if (open) {
+      if (!agentOpened) { agentGreeting(); agentOpened = true; }
+      setTimeout(function () { agentInput.focus(); }, 350);
+    }
+  }
+
+  agentToggle.addEventListener('click', function () { toggleAgent(); });
+  agentClose.addEventListener('click', function () { toggleAgent(false); });
+  var heroAgentBtn = document.getElementById('hero-agent-btn');
+  if (heroAgentBtn) heroAgentBtn.addEventListener('click', function () { toggleAgent(true); });
+  agentSend.addEventListener('click', function () { agentAsk(agentInput.value); agentInput.value = ''; });
+  agentInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { agentAsk(agentInput.value); agentInput.value = ''; }
+  });
+
+  /* ---------- SMOOTH ANCHORS (offset for fixed header) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length < 2 || id.indexOf('#project-') === 0 || id.indexOf('#mission-') === 0) return;
+      if (overlay.classList.contains('open')) return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      var y = el.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  });
+
+})();
+
+</script>
+</body>
+</html>
